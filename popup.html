@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Tab Guardian</title>
+		<style>
+			:root {
+				color-scheme: light;
+				--bg: #f7f4ee;
+				--panel: #fffdf8;
+				--ink: #1d2a33;
+				--muted: #5d6e78;
+				--line: #e1d8cb;
+				--accent: #1d7a85;
+				--danger: #9b2c2c;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+				background: radial-gradient(circle at 20% 0%, #fffdf9 0%, var(--bg) 60%);
+				color: var(--ink);
+				min-width: 360px;
+			}
+
+			.wrap {
+				padding: 14px;
+			}
+
+			h1 {
+				margin: 0;
+				font-size: 18px;
+			}
+
+			.subtitle {
+				margin: 6px 0 4px;
+				color: var(--muted);
+				font-size: 12px;
+			}
+
+			.last-checked {
+				margin: 0 0 12px;
+				color: var(--muted);
+				font-size: 11px;
+			}
+
+			.toolbar {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 8px;
+				margin-bottom: 10px;
+			}
+
+			.setting-group {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+			}
+
+			label {
+				font-size: 12px;
+				color: var(--muted);
+			}
+
+			select {
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				padding: 5px 8px;
+				font-size: 12px;
+				background: var(--panel);
+				color: var(--ink);
+			}
+
+			button {
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				padding: 6px 10px;
+				font-size: 12px;
+				cursor: pointer;
+				background: var(--panel);
+			}
+
+			button:hover {
+				border-color: #bcae9d;
+			}
+
+			ul {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+
+			li {
+				border: 1px solid var(--line);
+				border-radius: 10px;
+				padding: 10px;
+				margin-bottom: 10px;
+				background: var(--panel);
+			}
+
+			.title {
+				font-weight: 600;
+				font-size: 13px;
+				margin-bottom: 4px;
+			}
+
+			.meta {
+				color: var(--muted);
+				font-size: 12px;
+				margin-bottom: 8px;
+			}
+
+			.actions {
+				display: flex;
+				gap: 8px;
+			}
+
+			.switch-btn {
+				color: var(--accent);
+			}
+
+			.close-btn {
+				color: var(--danger);
+			}
+
+			.empty,
+			.error {
+				font-size: 13px;
+				color: var(--muted);
+				border: 1px dashed var(--line);
+				border-radius: 10px;
+				padding: 14px;
+				background: var(--panel);
+			}
+
+			.error {
+				color: var(--danger);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<h1>Tab Guardian</h1>
+			<p id="subtitle" class="subtitle">Inactive tab list</p>
+			<p id="lastChecked" class="last-checked">Last checked: -</p>
+
+			<div class="toolbar">
+				<div class="setting-group">
+					<label for="inactivitySelect">Inactive after</label>
+					<select id="inactivitySelect">
+						<option value="15">15 min</option>
+						<option value="30">30 min</option>
+						<option value="60">60 min</option>
+					</select>
+					<button id="saveSettingsBtn" type="button">Save</button>
+				</div>
+				<button id="refreshBtn" type="button">Refresh</button>
+			</div>
+
+			<div id="status" class="empty">Loading inactive tabs...</div>
+			<ul id="inactiveTabList" hidden></ul>
+		</div>
+
+		<script src="popup.js"></script>
+	</body>
+</html>
